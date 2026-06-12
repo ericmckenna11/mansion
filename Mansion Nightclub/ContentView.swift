@@ -1,24 +1,28 @@
-//
-//  ContentView.swift
-//  Mansion Nightclub
-//
-//  Created by Eric McKenna on 12/06/2026.
-//
-
 import SwiftUI
 
-struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+struct RootView: View {
+    @EnvironmentObject var appState: AppState
+    @State private var showSplash = true
 
-#Preview {
-    ContentView()
+    var body: some View {
+        ZStack {
+            if showSplash {
+                SplashView()
+                    .transition(.opacity)
+            } else if appState.isAuthenticated {
+                MainTabView()
+                    .transition(.opacity)
+            } else {
+                LoginView()
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.4), value: appState.isAuthenticated)
+        .animation(.easeInOut(duration: 0.4), value: showSplash)
+        .onAppear {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                showSplash = false
+            }
+        }
+    }
 }

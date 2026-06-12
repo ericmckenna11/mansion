@@ -1,17 +1,23 @@
-//
-//  Mansion_NightclubApp.swift
-//  Mansion Nightclub
-//
-//  Created by Eric McKenna on 12/06/2026.
-//
-
 import SwiftUI
 
 @main
 struct Mansion_NightclubApp: App {
+    @StateObject private var appState = AppState()
+
+    init() {
+        for family in UIFont.familyNames.sorted() {
+            for name in UIFont.fontNames(forFamilyName: family) {
+                if name.lowercased().contains("druk") || name.lowercased().contains("mona") {
+                    print("✅ Font loaded: \(name)")
+                }
+            }
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environmentObject(appState)
         }
     }
 }
